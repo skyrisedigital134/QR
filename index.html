@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free QR Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f4f4f4; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        input { padding: 10px; width: 250px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 15px; }
+        button { padding: 10px 20px; background-color: #000; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #333; }
+        #qrcode { margin: 20px 0; display: flex; justify-content: center; }
+        canvas { border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>QR Code Generator</h2>
+    <input type="text" id="textInput" placeholder="Apna link ya text yahan likhein">
+    <br>
+    <button onclick="generateQR()">Generate QR</button>
+    
+    <div id="qrcode"></div>
+</div>
+
+<script>
+    function generateQR() {
+        const text = document.getElementById("textInput").value;
+        const container = document.getElementById("qrcode");
+
+        if (text.trim() === "") {
+            alert("Please kuch likhiye!");
+            return;
+        }
+
+        // Purana QR code saaf karne ke liye
+        container.innerHTML = "";
+
+        // Naya QR code banane ke liye
+        new QRCode(container, {
+            text: text,
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    }
+</script>
+
+</body>
+</html>
+
